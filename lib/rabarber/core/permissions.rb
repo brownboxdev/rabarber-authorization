@@ -14,15 +14,20 @@ module Rabarber
 
       def initialize
         @storage = {
-          controller_rules: Hash.new { |h, k| h[k] = [] },
-          action_rules: Hash.new { |h1, k1| h1[k1] = Hash.new { |h2, k2| h2[k2] = [] } }
+          controller_rules: {},
+          action_rules: {}
         }
       end
 
       class << self
         def add(controller, action, roles, context, dynamic_rule, negated_dynamic_rule)
           rule = Rabarber::Core::Rule.new(roles, context, dynamic_rule, negated_dynamic_rule)
-          action ? action_rules[controller][action] << rule : controller_rules[controller] << rule
+
+          if action
+            ((action_rules[controller] ||= {})[action] ||= []) << rule
+          else
+            (controller_rules[controller] ||= []) << rule
+          end
         end
 
         def controller_rules
