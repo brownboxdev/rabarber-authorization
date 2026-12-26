@@ -1,3 +1,11 @@
+## v6.1.2
+
+### Misc:
+
+- Added support for Ruby 4.1
+- Dropped unnecessary Rails dependencies
+- Minor improvements
+
 ## v6.1.1
 
 ### Bugs:
