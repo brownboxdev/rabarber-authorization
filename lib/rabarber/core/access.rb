@@ -14,7 +14,7 @@ module Rabarber
       end
 
       def action_accessible?(roleable, action, controller_instance)
-        action_rules[controller_instance.class][action].any? { _1.verify_access(roleable, controller_instance) }
+        action_rules.dig(controller_instance.class, action)&.any? { _1.verify_access(roleable, controller_instance) } || false
       end
     end
   end

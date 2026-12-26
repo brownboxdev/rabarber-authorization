@@ -135,6 +135,10 @@ RSpec.describe Rabarber::Core::Access do
         let(:action) { :show }
 
         it { is_expected.to be false }
+
+        it "does not mutate action_rules" do
+          expect { subject }.not_to(change { permissions.action_rules[controller].keys })
+        end
       end
     end
 
@@ -143,6 +147,10 @@ RSpec.describe Rabarber::Core::Access do
       let(:controller) { DummyPagesController }
 
       it { is_expected.to be false }
+
+      it "does not mutate action_rules" do
+        expect { subject }.not_to(change { permissions.action_rules.keys })
+      end
     end
   end
 end
